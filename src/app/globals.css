@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/*
+  Дизайн-токены сайта. Палитра из утверждённой концепции:
+  тёплый белый, графит, тёмный природный зелёный, приглушённый серо-зелёный.
+*/
+@theme inline {
+  --color-paper: #f1efe9;
+  --color-paper-deep: #e8e5dc;
+  --color-ink: #252d29;
+  --color-forest: #28362e;
+  --color-moss: #59645d;
+  --color-line: #d8d5cb;
+  --color-sand: #d9cfbf;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+@utility container-site {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@utility eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-moss);
+}
