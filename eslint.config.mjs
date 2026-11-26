@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Локальные заметки и архивы, не код сайта (в .gitignore).
+    "notes/**",
   ]),
 ]);
 

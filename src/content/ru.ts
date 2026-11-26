@@ -103,6 +103,15 @@ export const home = {
   },
 };
 
+export const notFound = {
+  title: "Страница не найдена",
+  eyebrow: "Страница не найдена",
+  heading: ["Такой страницы", "здесь нет"],
+  text: "Возможно, ссылка устарела: сайт полностью обновился, и адреса страниц изменились. Начните с главной или выберите раздел.",
+  cta: "На главную",
+  sectionsLabel: "Разделы сайта",
+};
+
 export type PageContent = {
   eyebrow: string;
   title: string;
