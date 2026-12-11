@@ -21,6 +21,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Пока открыт просмотр изображения, страница под ним не прокручивается. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

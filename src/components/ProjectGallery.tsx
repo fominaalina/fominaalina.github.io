@@ -1,0 +1,180 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { Project, ProjectImage } from "@/content/projects.ru";
+import { portfolio } from "@/content/projects.ru";
+import { ProjectPicture } from "./ProjectPicture";
+
+const { labels } = portfolio;
+
+function ZoomButton({ image, onOpen, children }: { image: ProjectImage; onOpen: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${labels.zoom}: ${image.alt}`}
+      className="group block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+    >
+      {children}
+    </button>
+  );
+}
+
+/** Просмотр на весь экран. Чертежи на узком экране не сжимаются, а прокручиваются. */
+function Lightbox({
+  images,
+  drawingIndex,
+  index,
+  onChange,
+}: {
+  images: ProjectImage[];
+  drawingIndex: number;
+  index: number | null;
+  onChange: (index: number | null) => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const isOpen = index !== null;
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+
+  const step = (delta: number) => {
+    if (index !== null) onChange((index + delta + images.length) % images.length);
+  };
+  const image = index === null ? null : images[index];
+  const isDrawing = index === drawingIndex;
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={image?.alt}
+      onClose={() => onChange(null)}
+      onKeyDown={(e) => {
+        if (images.length < 2) return;
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      }}
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-paper backdrop:bg-ink"
+    >
+      {image && (
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between gap-4 px-5 py-3 text-[13px]">
+            <span className="tabular-nums text-paper/70">
+              {index! + 1} / {images.length}
+            </span>
+            <button type="button" onClick={() => onChange(null)} className="px-2 py-1 hover:opacity-70">
+              {labels.close} <span aria-hidden>×</span>
+            </button>
+          </div>
+          <div key={image.src} className="flex min-h-0 flex-1 overflow-auto md:px-5">
+            <picture className="contents">
+              <img
+                src={`${image.src}.webp`}
+                width={image.width}
+                height={image.height}
+                alt={image.alt}
+                className={
+                  isDrawing
+                    ? "m-auto h-auto w-[1000px] max-w-none bg-white md:max-h-full md:w-auto md:max-w-full md:object-contain"
+                    : "m-auto h-auto max-h-full w-auto max-w-full object-contain"
+                }
+              />
+            </picture>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-5 py-4 text-[13px]">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label={labels.previousImage}
+              className={`px-3 py-1 text-xl hover:opacity-70 ${images.length < 2 ? "invisible" : ""}`}
+            >
+              ←
+            </button>
+            <p className="text-center text-paper/80">{image.caption ?? image.alt}</p>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label={labels.nextImage}
+              className={`px-3 py-1 text-xl hover:opacity-70 ${images.length < 2 ? "invisible" : ""}`}
+            >
+              →
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+/** Обложка, описание проекта (children), остальные ракурсы сеткой и чертёж отдельным блоком. */
+export function ProjectGallery({ images, drawing, children }: Pick<Project, "images" | "drawing"> & { children: ReactNode }) {
+  const [index, setIndex] = useState<number | null>(null);
+  const all: ProjectImage[] = drawing ? [...images, drawing] : images;
+  const [cover, ...rest] = images;
+
+  return (
+    <>
+      <ZoomButton image={cover} onOpen={() => setIndex(0)}>
+        <ProjectPicture image={cover} priority sizes="(min-width: 1248px) 1200px, 100vw" className="h-auto w-full" />
+      </ZoomButton>
+
+      {children}
+
+      {rest.length > 0 && (
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+          {rest.map((image, i) => (
+            <div key={image.src} className={image.wide ? "md:col-span-2" : ""}>
+              <ZoomButton image={image} onOpen={() => setIndex(i + 1)}>
+                <ProjectPicture
+                  image={image}
+                  sizes={image.wide ? "(min-width: 1248px) 1200px, 100vw" : "(min-width: 768px) 600px, 100vw"}
+                  className={
+                    image.wide
+                      ? "h-auto w-full"
+                      : "aspect-3/2 w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  }
+                />
+              </ZoomButton>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {drawing && (
+        <section className="mt-14 lg:mt-20">
+          <h2 className="font-serif text-3xl md:text-4xl">{drawing.title}</h2>
+          <figure className="mt-8">
+            <ZoomButton image={drawing} onOpen={() => setIndex(images.length)}>
+              <ProjectPicture
+                image={drawing}
+                sizes="(min-width: 1248px) 1200px, 100vw"
+                className="h-auto w-full border border-line bg-white"
+              />
+            </ZoomButton>
+            <figcaption className="mt-3 text-[13px] text-moss">{drawing.caption}</figcaption>
+          </figure>
+        </section>
+      )}
+
+      <Lightbox images={all} drawingIndex={drawing ? images.length : -1} index={index} onChange={setIndex} />
+    </>
+  );
+}
+
+/** Одиночный чертёж с просмотром на весь экран. */
+export function ZoomableDrawing({ image }: { image: ProjectImage }) {
+  const [index, setIndex] = useState<number | null>(null);
+  return (
+    <figure>
+      <ZoomButton image={image} onOpen={() => setIndex(0)}>
+        <ProjectPicture image={image} sizes="(min-width: 1248px) 1200px, 100vw" className="h-auto w-full bg-white" />
+      </ZoomButton>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-moss">{image.caption}</figcaption>
+      <Lightbox images={[image]} drawingIndex={0} index={index} onChange={setIndex} />
+    </figure>
+  );
+}
