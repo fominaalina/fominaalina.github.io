@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlannedBlocks } from "@/components/PageShell";
+import { InquiryCard } from "@/components/InquiryCard";
 import { ZoomableDrawing } from "@/components/ProjectGallery";
 import { ProjectPicture } from "@/components/ProjectPicture";
 import { Eyebrow, Heading } from "@/components/ui";
@@ -89,9 +89,9 @@ export default function Page() {
         </ul>
       </section>
 
-      <section className="container-site border-t border-line pb-16 lg:pb-24">
-        <PlannedBlocks blocks={page.blocks} />
-      </section>
+      <div className="container-site pb-16 lg:pb-24">
+        <InquiryCard />
+      </div>
     </main>
   );
 }

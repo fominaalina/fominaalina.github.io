@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button, Eyebrow, Heading, Placeholder, TextLink } from "@/components/ui";
-import { home } from "@/content/ru";
+import { home, showJournal } from "@/content/ru";
 
 export default function Home() {
   const { hero, directions, property, about, events, journal, cta } = home;
@@ -99,23 +99,25 @@ export default function Home() {
       </section>
 
       {/* Журнал */}
-      <section className="container-site grid gap-10 border-t border-line py-16 lg:grid-cols-[0.8fr_2fr]">
-        <div>
-          <Eyebrow>{journal.eyebrow}</Eyebrow>
-          <Heading lines={journal.title} className="mt-5 text-3xl md:text-4xl" />
-          <TextLink href={journal.cta.href} className="mt-6">
-            {journal.cta.label}
-          </TextLink>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-3">
-          {journal.items.map((j) => (
-            <article key={j.title}>
-              <Placeholder tone={j.tone} className="aspect-3/2" />
-              <h3 className="mt-4 text-sm leading-snug">{j.title}</h3>
-            </article>
-          ))}
-        </div>
-      </section>
+      {showJournal && (
+        <section className="container-site grid gap-10 border-t border-line py-16 lg:grid-cols-[0.8fr_2fr]">
+          <div>
+            <Eyebrow>{journal.eyebrow}</Eyebrow>
+            <Heading lines={journal.title} className="mt-5 text-3xl md:text-4xl" />
+            <TextLink href={journal.cta.href} className="mt-6">
+              {journal.cta.label}
+            </TextLink>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {journal.items.map((j) => (
+              <article key={j.title}>
+                <Placeholder tone={j.tone} className="aspect-3/2" />
+                <h3 className="mt-4 text-sm leading-snug">{j.title}</h3>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Призыв к действию */}
       <section className="bg-paper-deep">

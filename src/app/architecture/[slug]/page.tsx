@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InquiryCard } from "@/components/InquiryCard";
 import { ProjectGallery } from "@/components/ProjectGallery";
-import { Button, Heading } from "@/components/ui";
+import { Heading } from "@/components/ui";
 import { portfolio, projects } from "@/content/projects.ru";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -79,14 +80,9 @@ export default async function Page({ params }: Props) {
         </Link>
       </nav>
 
-      <section className="bg-paper-deep">
-        <div className="container-site flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between">
-          <Heading lines={labels.ctaTitle} className="text-3xl md:text-4xl" />
-          <Button href="/contact/" className="self-start md:self-auto">
-            {labels.cta}
-          </Button>
-        </div>
-      </section>
+      <div className="container-site pb-16 lg:pb-24">
+        <InquiryCard />
+      </div>
     </main>
   );
 }

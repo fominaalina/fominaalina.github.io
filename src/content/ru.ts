@@ -15,13 +15,19 @@ export const site = {
 
 export type NavItem = { href: string; label: string };
 
+/**
+ * Раздел «Журнал» временно скрыт. Чтобы вернуть: поставить true
+ * и переименовать папку `src/app/_journal` в `src/app/journal`.
+ */
+export const showJournal: boolean = false;
+
 export const nav: NavItem[] = [
   { href: "/", label: "Главная" },
   { href: "/about/", label: "Обо мне" },
   { href: "/architecture/", label: "Архитектура и дизайн" },
   { href: "/property-potential/", label: "Property Potential" },
   { href: "/art-therapy/", label: "Арт-терапия" },
-  { href: "/journal/", label: "Журнал" },
+  ...(showJournal ? [{ href: "/journal/", label: "Журнал" }] : []),
   { href: "/contact/", label: "Контакты" },
 ];
 
@@ -103,6 +109,18 @@ export const home = {
   },
 };
 
+/** Плашка заявки на архитектуру и дизайн: вся ведёт в WhatsApp с готовым первым сообщением. */
+export const inquiry = {
+  title: ["Расскажите,", "что вы задумали"],
+  text: [
+    "Я проектирую дома и создаю интерьеры — вместе или по отдельности. Поэтому у каждого проекта свой путь: он зависит от вашей задачи, участка и того, на каком этапе вы сейчас.",
+    "Начнём с разговора. Напишите мне пару слов о доме или квартире, и я подскажу, с чего лучше начать и чем могу помочь.",
+  ],
+  button: "Написать в WhatsApp",
+  phone: "+7 927 037-44-09",
+  href: `https://wa.me/79270374409?text=${encodeURIComponent("Здравствуйте, Алина! Хочу обсудить с вами проект.")}`,
+};
+
 export const notFound = {
   title: "Страница не найдена",
   eyebrow: "Страница не найдена",
@@ -130,7 +148,7 @@ export const pages: Record<string, PageContent> = {
     eyebrow: "Архитектура и дизайн",
     title: "Пространства, в которых хочется жить",
     lead: "Проектирование частных домов и интерьеров, анализ планировок, концепции и визуализации.",
-    blocks: ["Услуги", "Дизайн интерьеров", "Процесс работы"],
+    blocks: [],
   },
   "property-potential": {
     eyebrow: "Property Potential",
