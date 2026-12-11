@@ -109,19 +109,21 @@ export const home = {
   },
 };
 
-const inquiryMessage = "Здравствуйте, Алина! Хочу обсудить с вами проект.";
+/** Ссылки WhatsApp и почты с заготовленным первым сообщением и темой письма. */
+const contactLinks = (message: string, subject: string) => ({
+  whatsapp: `https://wa.me/79270374409?text=${encodeURIComponent(message)}`,
+  email: `mailto:alina.fomina.af2@gmail.com?subject=${encodeURIComponent(subject)}`,
+});
 
-/** Плашка заявки на архитектуру и дизайн: WhatsApp с готовым первым сообщением и почта. */
+/** Плашка обращения: под портфолио и на странице «Контакты». */
 export const inquiry = {
   title: ["Каждый проект", "начинается с\u00a0разговора."],
   text: "Расскажите о вашей идее или задаче.",
-  whatsapp: {
-    label: "Написать в WhatsApp",
-    href: `https://wa.me/79270374409?text=${encodeURIComponent(inquiryMessage)}`,
-  },
-  email: {
-    label: "Написать на email",
-    href: `mailto:alina.fomina.af2@gmail.com?subject=${encodeURIComponent("Проект: запрос с сайта")}`,
+  whatsappLabel: "Написать в WhatsApp",
+  emailLabel: "Написать на email",
+  links: {
+    project: contactLinks("Здравствуйте, Алина! Хочу обсудить с вами проект.", "Проект: запрос с сайта"),
+    general: contactLinks("Здравствуйте, Алина! Пишу вам с сайта.", "Запрос с сайта"),
   },
 };
 
@@ -175,8 +177,8 @@ export const pages: Record<string, PageContent> = {
   contact: {
     eyebrow: "Контакты",
     title: "Давайте знакомиться",
-    lead: "Отдельные пути обращения по архитектуре и Property Potential и по творческим встречам. Контакты будут добавлены после подтверждения.",
-    blocks: ["Архитектура и Property Potential", "Арт-терапия и творческие встречи", "Социальные сети"],
+    lead: "По вопросам архитектуры, интерьеров и творческих встреч пишите мне напрямую — в WhatsApp или на почту.",
+    blocks: [],
   },
   impressum: {
     eyebrow: "Правовая информация",
