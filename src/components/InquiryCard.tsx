@@ -1,30 +1,34 @@
 import { Heading } from "@/components/ui";
 import { inquiry } from "@/content/ru";
 
-/** Плашка заявки под портфолио. Кликабельна целиком. */
+/** Плашка заявки под портфолио: WhatsApp и почта. */
 export function InquiryCard() {
+  const { title, text, whatsapp, email } = inquiry;
+
   return (
-    <a
-      href={inquiry.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group grid gap-8 bg-forest p-8 text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:p-16"
-    >
-      <Heading lines={inquiry.title} className="text-3xl md:text-5xl" />
-      <div>
-        <div className="max-w-xl space-y-4 text-paper/85">
-          {inquiry.text.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <span className="inline-flex items-center gap-3 bg-paper px-6 py-3.5 text-[13px] font-medium tracking-wide text-forest transition-colors group-hover:bg-sand">
-            {inquiry.button}
-            <span aria-hidden>→</span>
-          </span>
-          <span className="text-sm whitespace-nowrap text-paper/85">{inquiry.phone}</span>
-        </div>
+    <section className="bg-paper-deep p-8 md:p-12 lg:p-16">
+      <Heading lines={title} className="text-4xl md:text-5xl xl:text-6xl" />
+      <p className="mt-6 text-moss md:text-lg">{text}</p>
+      <div className="mt-8 flex flex-col items-start gap-6">
+        <a
+          href={whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-3 bg-forest px-6 py-4 font-medium text-paper transition-colors hover:bg-moss"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+            <path d="M12 3.5a8.5 8 0 0 1 0 16c-1.4 0-2.7-.3-3.9-.9L4 19.8l1.1-3.6A7.7 7.7 0 0 1 3.5 11.5c0-4.4 3.8-8 8.5-8Z" />
+          </svg>
+          {whatsapp.label}
+        </a>
+        <a
+          href={email.href}
+          className="inline-flex items-center gap-2 border-b border-current pb-1 font-medium transition-opacity hover:opacity-60"
+        >
+          {email.label}
+          <span aria-hidden>↗</span>
+        </a>
       </div>
-    </a>
+    </section>
   );
 }
