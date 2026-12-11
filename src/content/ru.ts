@@ -28,6 +28,7 @@ export const nav: NavItem[] = [
   { href: "/property-potential/", label: "Property Potential" },
   { href: "/art-therapy/", label: "Арт-терапия" },
   ...(showJournal ? [{ href: "/journal/", label: "Журнал" }] : []),
+  { href: "/reviews/", label: "Отзывы" },
   { href: "/contact/", label: "Контакты" },
 ];
 
@@ -173,6 +174,12 @@ export const pages: Record<string, PageContent> = {
     title: "Идеи, наблюдения, практики",
     lead: "Статьи о пространстве, недвижимости и творчестве.",
     blocks: ["Статьи"],
+  },
+  reviews: {
+    eyebrow: "Отзывы",
+    title: "Что говорят клиенты",
+    lead: "Отзывы людей, для которых я проектировала дома и другие постройки.",
+    blocks: [],
   },
   contact: {
     eyebrow: "Контакты",
