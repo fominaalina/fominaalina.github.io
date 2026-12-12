@@ -1,53 +1,11 @@
 import type { Metadata } from "next";
 import { InquiryCard } from "@/components/InquiryCard";
-import { ZoomableDrawing } from "@/components/ProjectGallery";
+import { BeforeAfterPair, ZoomableDrawing } from "@/components/ProjectGallery";
 import { ProjectPicture } from "@/components/ProjectPicture";
 import { Button, Eyebrow, Heading } from "@/components/ui";
 import { property } from "@/content/property.ru";
 
 const { hero, example, included, price } = property;
-
-/** Значки трёх типов клиентов: поиск, свой дом, ключи. */
-function AudienceIcon({ name }: { name: (typeof hero.audience)[number]["icon"] }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 48 48"
-      className="size-12 text-forest"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {name === "search" && (
-        <>
-          <path d="M6 22 22 9l16 13" />
-          <path d="M10 19v19h12" />
-          <circle cx="33" cy="33" r="6" />
-          <path d="m37.5 37.5 5 5" />
-        </>
-      )}
-      {name === "home" && (
-        <>
-          <path d="M6 22 24 8l18 14" />
-          <path d="M10 19v21h28V19" />
-          <path d="M20 40V29h8v11" />
-          <path d="M33 6v7" />
-        </>
-      )}
-      {name === "key" && (
-        <>
-          <circle cx="16" cy="32" r="8" />
-          <circle cx="16" cy="32" r="2.5" />
-          <path d="m22 26 18-18" />
-          <path d="m34 14 5 5" />
-          <path d="m29 19 4 4" />
-        </>
-      )}
-    </svg>
-  );
-}
 
 export const metadata: Metadata = { title: hero.title, description: hero.lead };
 
@@ -66,12 +24,15 @@ export default function Page() {
         <Heading as="h1" lines={hero.title} className="mt-6 max-w-4xl text-4xl md:text-5xl xl:text-6xl" />
         <p className="mt-8 max-w-2xl text-moss md:text-lg">{hero.lead}</p>
 
-        <h2 className="eyebrow mt-14 block">{hero.audienceLabel}</h2>
-        <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
-          {hero.audience.map((a) => (
-            <li key={a.title} className="bg-paper p-8">
-              <AudienceIcon name={a.icon} />
-              <h3 className="mt-6 font-serif text-2xl leading-snug">{a.title}</h3>
+        <Heading as="h2" lines={hero.audienceTitle} className="mt-16 text-3xl md:text-4xl" />
+        <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
+          {hero.audience.map((a, i) => (
+            <li key={a.title} className="bg-paper p-6 lg:p-8">
+              <BeforeAfterPair {...a.pair} />
+              <p className="mt-6 border-b border-line pb-3 text-sm tracking-[0.15em] text-moss">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-4 font-serif text-2xl leading-snug">{a.title}</h3>
               <p className="mt-3 text-moss">{a.text}</p>
             </li>
           ))}

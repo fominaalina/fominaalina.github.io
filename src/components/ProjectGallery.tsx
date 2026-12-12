@@ -178,3 +178,44 @@ export function ZoomableDrawing({ image }: { image: ProjectImage }) {
     </figure>
   );
 }
+
+/** Компактная пара «Было / Стало». По клику обе картинки открываются на весь экран. */
+export function BeforeAfterPair({
+  before,
+  after,
+  fit = "cover",
+  focus = "center",
+  labels: pairLabels = ["Было", "Стало"],
+}: {
+  before: ProjectImage;
+  after: ProjectImage;
+  fit?: "cover" | "contain";
+  focus?: string;
+  labels?: [string, string];
+}) {
+  const [index, setIndex] = useState<number | null>(null);
+  const images = [before, after];
+  const tile = (image: ProjectImage, i: number, label: string) => (
+    <div className="relative aspect-[3/4] overflow-hidden bg-white">
+      <ZoomButton image={image} onOpen={() => setIndex(i)}>
+        <ProjectPicture
+          image={image}
+          sizes="(min-width: 768px) 200px, 50vw"
+          className={`aspect-[3/4] h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+            fit === "cover" ? "object-cover [object-position:var(--focus)]" : "object-contain p-1"
+          }`}
+        />
+      </ZoomButton>
+      <span className="pointer-events-none absolute top-2 left-2 bg-paper/90 px-2 py-0.5 text-[11px] tracking-wide text-ink">
+        {label}
+      </span>
+    </div>
+  );
+  return (
+    <div className="grid grid-cols-2 gap-2" style={{ ["--focus" as string]: focus }}>
+      {tile(before, 0, pairLabels[0])}
+      {tile(after, 1, pairLabels[1])}
+      <Lightbox images={images} drawingIndex={-1} index={index} onChange={setIndex} />
+    </div>
+  );
+}
