@@ -24,8 +24,7 @@ export default function Page() {
         <Heading as="h1" lines={hero.title} className="mt-6 max-w-4xl text-4xl md:text-5xl xl:text-6xl" />
         <p className="mt-8 max-w-2xl text-moss md:text-lg">{hero.lead}</p>
 
-        <Heading as="h2" lines={hero.audienceTitle} className="mt-16 text-3xl md:text-4xl" />
-        <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
+        <ul className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
           {hero.audience.map((a, i) => (
             <li key={a.title} className="bg-paper p-6 lg:p-8">
               <BeforeAfterPair {...a.pair} />
