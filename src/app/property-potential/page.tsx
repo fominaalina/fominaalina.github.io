@@ -57,11 +57,38 @@ export default function Page() {
           <Heading lines={example.title} className="mt-5 text-3xl md:text-5xl" />
           <p className="mt-6 max-w-2xl text-moss md:text-lg">{example.lead}</p>
 
-          {/* Было / стало */}
-          <div className="mt-12 grid gap-8 md:grid-cols-2 md:items-end">
-            <ZoomableDrawing image={example.before} />
+          {/* Было / стало: один план → три альбома */}
+          <div className="mt-12 grid items-center gap-6 lg:grid-cols-[0.75fr_auto_3fr] lg:gap-8">
+            <div className="mx-auto w-full max-w-[220px] lg:max-w-none">
+              <ZoomableDrawing image={example.before} />
+            </div>
+            <svg
+              aria-hidden
+              viewBox="0 0 48 24"
+              className="mx-auto h-6 w-12 rotate-90 text-moss lg:rotate-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M2 12h42M36 5l8 7-8 7" />
+            </svg>
             <ZoomableDrawing image={example.after} />
           </div>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {example.albums.map((a, i) => (
+              <li key={a.title} className="flex gap-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest text-sm text-paper">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-serif text-xl">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-moss">{a.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           {/* Наблюдения */}
           <h3 className="mt-16 font-serif text-2xl md:text-3xl">{example.notesTitle}</h3>
