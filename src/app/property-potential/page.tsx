@@ -5,7 +5,49 @@ import { ProjectPicture } from "@/components/ProjectPicture";
 import { Button, Eyebrow, Heading } from "@/components/ui";
 import { property } from "@/content/property.ru";
 
-const { hero, example, situations, included, price } = property;
+const { hero, example, included, price } = property;
+
+/** Значки трёх типов клиентов: поиск, свой дом, ключи. */
+function AudienceIcon({ name }: { name: (typeof hero.audience)[number]["icon"] }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 48 48"
+      className="size-12 text-forest"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "search" && (
+        <>
+          <path d="M6 22 22 9l16 13" />
+          <path d="M10 19v19h12" />
+          <circle cx="33" cy="33" r="6" />
+          <path d="m37.5 37.5 5 5" />
+        </>
+      )}
+      {name === "home" && (
+        <>
+          <path d="M6 22 24 8l18 14" />
+          <path d="M10 19v21h28V19" />
+          <path d="M20 40V29h8v11" />
+          <path d="M33 6v7" />
+        </>
+      )}
+      {name === "key" && (
+        <>
+          <circle cx="16" cy="32" r="8" />
+          <circle cx="16" cy="32" r="2.5" />
+          <path d="m22 26 18-18" />
+          <path d="m34 14 5 5" />
+          <path d="m29 19 4 4" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 export const metadata: Metadata = { title: hero.title, description: hero.lead };
 
@@ -18,36 +60,37 @@ export default function Page() {
 
   return (
     <main>
-      {/* Первый экран */}
-      <section className="container-site grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-24">
-        <div>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <Heading as="h1" lines={hero.title} className="mt-6 text-4xl md:text-5xl xl:text-6xl" />
-          <p className="mt-8 max-w-xl text-moss md:text-lg">{hero.lead}</p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <a
-              href={hero.send.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-forest px-6 py-3.5 text-[13px] font-medium tracking-wide text-paper transition-colors hover:bg-moss"
-            >
-              {hero.send.label}
-              <span aria-hidden>→</span>
-            </a>
-            <Button href={hero.example.href} variant="outline" className="justify-center">
-              {hero.example.label}
-            </Button>
-          </div>
+      {/* Первый экран: три типа клиентов и кнопка */}
+      <section className="container-site py-16 lg:py-24">
+        <Eyebrow>{hero.eyebrow}</Eyebrow>
+        <Heading as="h1" lines={hero.title} className="mt-6 max-w-4xl text-4xl md:text-5xl xl:text-6xl" />
+        <p className="mt-8 max-w-2xl text-moss md:text-lg">{hero.lead}</p>
+
+        <h2 className="eyebrow mt-14 block">{hero.audienceLabel}</h2>
+        <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
+          {hero.audience.map((a) => (
+            <li key={a.title} className="bg-paper p-8">
+              <AudienceIcon name={a.icon} />
+              <h3 className="mt-6 font-serif text-2xl leading-snug">{a.title}</h3>
+              <p className="mt-3 text-moss">{a.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <a
+            href={hero.send.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 bg-forest px-6 py-3.5 text-[13px] font-medium tracking-wide text-paper transition-colors hover:bg-moss"
+          >
+            {hero.send.label}
+            <span aria-hidden>→</span>
+          </a>
+          <Button href={hero.example.href} variant="outline" className="justify-center">
+            {hero.example.label}
+          </Button>
         </div>
-        <figure>
-          <ProjectPicture
-            image={hero.image}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-            className="aspect-4/3 h-auto w-full object-cover"
-          />
-          <Caption>{hero.imageCaption}</Caption>
-        </figure>
       </section>
 
       {/* Пример: Генуя */}
@@ -152,21 +195,6 @@ export default function Page() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Три ситуации */}
-      <section className="container-site py-16 lg:py-24">
-        <Eyebrow>{situations.eyebrow}</Eyebrow>
-        <Heading lines={situations.title} className="mt-5 text-3xl md:text-5xl" />
-        <ol className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
-          {situations.items.map((item, i) => (
-            <li key={item.title} className="bg-paper p-8">
-              <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-serif text-2xl leading-snug">{item.title}</h3>
-              <p className="mt-3 text-moss">{item.question}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* Что входит */}
