@@ -24,6 +24,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               <li key={item.href}>
                 <Link href={item.href} onClick={() => setOpen(false)}>
                   {item.label}
+                  {item.note && <span className="mt-0.5 block text-xs text-moss">{item.note}</span>}
                 </Link>
               </li>
             ))}

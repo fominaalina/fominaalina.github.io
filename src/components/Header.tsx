@@ -13,7 +13,7 @@ export function Header() {
           <ul className="flex items-center gap-6 text-[13px] whitespace-nowrap">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:opacity-60">
+                <Link href={item.href} title={item.note} className="hover:opacity-60">
                   {item.label}
                 </Link>
               </li>

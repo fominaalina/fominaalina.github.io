@@ -10,6 +10,19 @@ export function Footer() {
             {site.name}
           </Link>
           <p className="mt-2">Архитектура · Арт-терапия · Property Potential</p>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 py-1 hover:text-ink"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17" cy="7" r="0.6" fill="currentColor" />
+            </svg>
+            Instagram
+          </a>
         </div>
         <ul className="grid grid-cols-2 gap-x-10 gap-y-2">
           {nav.slice(1).map((item) => (

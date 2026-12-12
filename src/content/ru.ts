@@ -11,9 +11,11 @@ export const site = {
   description:
     "Архитектура, дизайн интерьеров, Property Potential и арт-терапевтические творческие практики.",
   url: "https://fominaalina.com",
+  instagram: "https://www.instagram.com/alina_af_fomina/",
 };
 
-export type NavItem = { href: string; label: string };
+/** `note` — подпись под пунктом в мобильном меню. */
+export type NavItem = { href: string; label: string; note?: string };
 
 /**
  * Раздел «Журнал» временно скрыт. Чтобы вернуть: поставить true
@@ -25,7 +27,7 @@ export const nav: NavItem[] = [
   { href: "/", label: "Главная" },
   { href: "/about/", label: "Обо мне" },
   { href: "/architecture/", label: "Архитектура и дизайн" },
-  { href: "/property-potential/", label: "Property Potential" },
+  { href: "/property-potential/", label: "Property Potential", note: "Архитектурный разбор недвижимости" },
   { href: "/art-therapy/", label: "Арт-терапия" },
   ...(showJournal ? [{ href: "/journal/", label: "Журнал" }] : []),
   { href: "/reviews/", label: "Отзывы" },
@@ -62,7 +64,7 @@ export const home = {
     },
   ],
   property: {
-    eyebrow: "Специальное направление",
+    eyebrow: "Архитектурный разбор недвижимости",
     title: "Property Potential",
     text: "Раскрываем скрытый потенциал недвижимости, чтобы повысить её привлекательность, ценность и ликвидность.",
     cta: { label: "Узнать больше", href: "/property-potential/" },
@@ -125,6 +127,10 @@ export const inquiry = {
   links: {
     project: contactLinks("Здравствуйте, Алина! Хочу обсудить с вами проект.", "Проект: запрос с сайта"),
     general: contactLinks("Здравствуйте, Алина! Пишу вам с сайта.", "Запрос с сайта"),
+    property: contactLinks(
+      "Здравствуйте, Алина! Хочу прислать план или объявление на разбор.",
+      "Разбор недвижимости: запрос с сайта",
+    ),
   },
 };
 

@@ -1,11 +1,187 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/PageShell";
-import { pages } from "@/content/ru";
+import { InquiryCard } from "@/components/InquiryCard";
+import { ZoomableDrawing } from "@/components/ProjectGallery";
+import { ProjectPicture } from "@/components/ProjectPicture";
+import { Button, Eyebrow, Heading } from "@/components/ui";
+import { property } from "@/content/property.ru";
 
-const page = pages["property-potential"];
+const { hero, example, situations, included, price } = property;
 
-export const metadata: Metadata = { title: page.title, description: page.lead };
+export const metadata: Metadata = { title: hero.title, description: hero.lead };
+
+function Caption({ children }: { children: string | undefined }) {
+  return <figcaption className="mt-3 text-[13px] text-moss">{children}</figcaption>;
+}
 
 export default function Page() {
-  return <PageShell page={page} />;
+  const { budget } = example;
+
+  return (
+    <main>
+      {/* Первый экран */}
+      <section className="container-site grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-24">
+        <div>
+          <Eyebrow>{hero.eyebrow}</Eyebrow>
+          <Heading as="h1" lines={hero.title} className="mt-6 text-4xl md:text-5xl xl:text-6xl" />
+          <p className="mt-8 max-w-xl text-moss md:text-lg">{hero.lead}</p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <a
+              href={hero.send.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 bg-forest px-6 py-3.5 text-[13px] font-medium tracking-wide text-paper transition-colors hover:bg-moss"
+            >
+              {hero.send.label}
+              <span aria-hidden>→</span>
+            </a>
+            <Button href={hero.example.href} variant="outline" className="justify-center">
+              {hero.example.label}
+            </Button>
+          </div>
+        </div>
+        <figure>
+          <ProjectPicture
+            image={hero.image}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority
+            className="aspect-4/3 h-auto w-full object-cover"
+          />
+          <Caption>{hero.imageCaption}</Caption>
+        </figure>
+      </section>
+
+      {/* Пример: Генуя */}
+      <section id="example" className="scroll-mt-8 bg-paper-deep">
+        <div className="container-site py-16 lg:py-24">
+          <Eyebrow>{example.eyebrow}</Eyebrow>
+          <Heading lines={example.title} className="mt-5 text-3xl md:text-5xl" />
+          <p className="mt-6 max-w-2xl text-moss md:text-lg">{example.lead}</p>
+
+          {/* Было / стало */}
+          <div className="mt-12 grid gap-8 md:grid-cols-2 md:items-end">
+            <ZoomableDrawing image={example.before} />
+            <ZoomableDrawing image={example.after} />
+          </div>
+
+          {/* Наблюдения */}
+          <h3 className="mt-16 font-serif text-2xl md:text-3xl">{example.notesTitle}</h3>
+          <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {example.notes.map((n, i) => (
+              <li key={n.title} className="border-t border-ink/20 pt-5">
+                <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
+                <h4 className="mt-3 font-serif text-xl">{n.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-moss">{n.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          {/* Визуализации */}
+          <h3 className="mt-16 font-serif text-2xl md:text-3xl">{example.visualsTitle}</h3>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {example.visualsWide.map((v) => (
+              <figure key={v.src}>
+                <ProjectPicture image={v} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-3/2 h-auto w-full object-cover" />
+                <Caption>{v.caption}</Caption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {example.visualsTall.map((v) => (
+              <figure key={v.src}>
+                <ProjectPicture image={v} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-2/3 h-auto w-full object-cover" />
+                <Caption>{v.caption}</Caption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 max-w-2xl text-[13px] text-moss">{example.visualsNote}</p>
+
+          {/* Бюджет */}
+          <div className="mt-16 grid gap-8 bg-paper p-8 md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <h3 className="font-serif text-2xl md:text-3xl">{budget.title}</h3>
+              <p className="mt-3 text-moss">{budget.subtitle}</p>
+              <p className="mt-8 font-serif text-4xl md:text-5xl">{budget.total[1]}</p>
+            </div>
+            <div>
+              <table className="w-full text-[15px]">
+                <tbody>
+                  {budget.rows.map(([room, sum]) => (
+                    <tr key={room} className="border-b border-line">
+                      <th scope="row" className="py-3 text-left font-normal">
+                        {room}
+                      </th>
+                      <td className="py-3 text-right tabular-nums whitespace-nowrap">{sum}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <th scope="row" className="pt-4 text-left font-medium">
+                      {budget.total[0]}
+                    </th>
+                    <td className="pt-4 text-right font-medium whitespace-nowrap">{budget.total[1]}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="mt-6 text-[13px] leading-relaxed text-moss">{budget.note}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Три ситуации */}
+      <section className="container-site py-16 lg:py-24">
+        <Eyebrow>{situations.eyebrow}</Eyebrow>
+        <Heading lines={situations.title} className="mt-5 text-3xl md:text-5xl" />
+        <ol className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+          {situations.items.map((item, i) => (
+            <li key={item.title} className="bg-paper p-8">
+              <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 font-serif text-2xl leading-snug">{item.title}</h3>
+              <p className="mt-3 text-moss">{item.question}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Что входит */}
+      <section className="container-site border-t border-line py-16 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Eyebrow>{included.eyebrow}</Eyebrow>
+            <Heading lines={included.title} className="mt-5 text-3xl md:text-4xl" />
+          </div>
+          <ol className="grid gap-8 sm:grid-cols-2">
+            {included.items.map((item, i) => (
+              <li key={item.title} className="border-t border-ink/20 pt-5">
+                <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-serif text-xl">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-moss">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <h3 className="mt-16 font-serif text-2xl md:text-3xl">{included.albumsTitle}</h3>
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          {included.albums.map((a) => (
+            <ZoomableDrawing key={a.src} image={a} />
+          ))}
+        </div>
+      </section>
+
+      {/* Стоимость и сроки */}
+      <section className="container-site border-t border-line py-16 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Eyebrow>{price.eyebrow}</Eyebrow>
+            <Heading lines={price.title} className="mt-5 text-3xl md:text-4xl" />
+          </div>
+          <p className="max-w-xl text-moss md:text-lg">{price.text}</p>
+        </div>
+      </section>
+
+      {/* Контакт */}
+      <div className="container-site pb-16 lg:pb-24">
+        <InquiryCard topic="property" />
+      </div>
+    </main>
+  );
 }
