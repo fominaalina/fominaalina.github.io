@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryCard } from "@/components/InquiryCard";
-import { ZoomableDrawing } from "@/components/ProjectGallery";
+import { InteriorGroup, ZoomableDrawing } from "@/components/ProjectGallery";
 import { ProjectPicture } from "@/components/ProjectPicture";
 import { Eyebrow, Heading } from "@/components/ui";
 import { portfolio, projects } from "@/content/projects.ru";
@@ -12,7 +12,7 @@ const page = pages["architecture"];
 export const metadata: Metadata = { title: page.title, description: page.lead };
 
 export default function Page() {
-  const { jump, publicWorks, privateWorks, labels } = portfolio;
+  const { jump, publicWorks, privateWorks, interiors, labels } = portfolio;
 
   return (
     <main>
@@ -89,7 +89,25 @@ export default function Page() {
         </ul>
       </section>
 
-      <div className="container-site pb-16 lg:pb-24">
+      {/* Интерьеры */}
+      <section id="interiors" className="scroll-mt-6 bg-paper-deep">
+        <div className="container-site py-16 lg:py-24">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <Eyebrow>{interiors.eyebrow}</Eyebrow>
+              <Heading lines={interiors.title} className="mt-5 text-3xl md:text-5xl" />
+            </div>
+            <p className="max-w-xl text-moss lg:self-end">{interiors.text}</p>
+          </div>
+          <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
+            {interiors.groups.map((g) => (
+              <InteriorGroup key={g.title} title={g.title} wide={g.wide} tall={g.tall} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="container-site py-16 lg:py-24">
         <InquiryCard />
       </div>
     </main>

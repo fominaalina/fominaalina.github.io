@@ -219,3 +219,44 @@ export function BeforeAfterPair({
     </div>
   );
 }
+
+/** Группа интерьеров: широкие кадры в две колонки, вертикальные — в ряд. Всё открывается на весь экран. */
+export function InteriorGroup({ title, wide, tall }: { title: string; wide: ProjectImage[]; tall: ProjectImage[] }) {
+  const [index, setIndex] = useState<number | null>(null);
+  const all = [...wide, ...tall];
+  const tile = (image: ProjectImage, i: number, ratio: string, sizes: string) => (
+    <figure key={image.src}>
+      <ZoomButton image={image} onOpen={() => setIndex(i)}>
+        <ProjectPicture
+          image={image}
+          sizes={sizes}
+          className={`${ratio} w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]`}
+        />
+      </ZoomButton>
+      <figcaption className="mt-2 text-[13px] leading-relaxed text-moss">{image.caption}</figcaption>
+    </figure>
+  );
+  return (
+    <div>
+      <h3 className="font-serif text-2xl md:text-3xl">{title}</h3>
+      <div className="mt-6 grid gap-x-4 gap-y-6 md:grid-cols-2">
+        {wide.map((image, i) => (
+          <div key={image.src} className={wide.length % 2 === 1 && i === 0 ? "md:col-span-2" : ""}>
+            {tile(
+              image,
+              i,
+              wide.length % 2 === 1 && i === 0 ? "aspect-[2/1]" : "aspect-3/2",
+              wide.length % 2 === 1 && i === 0 ? "(min-width: 1248px) 1200px, 100vw" : "(min-width: 768px) 600px, 100vw",
+            )}
+          </div>
+        ))}
+      </div>
+      {tall.length > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+          {tall.map((image, i) => tile(image, wide.length + i, "aspect-[9/16]", "(min-width: 768px) 300px, 50vw"))}
+        </div>
+      )}
+      <Lightbox images={all} drawingIndex={-1} index={index} onChange={setIndex} />
+    </div>
+  );
+}

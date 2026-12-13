@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { InquiryCard } from "@/components/InquiryCard";
 import { BeforeAfterPair, ZoomableDrawing } from "@/components/ProjectGallery";
-import { ProjectPicture } from "@/components/ProjectPicture";
-import { Button, Eyebrow, Heading } from "@/components/ui";
+import { Button, Eyebrow, Heading, TextLink } from "@/components/ui";
 import { property } from "@/content/property.ru";
 
 const { hero, example, included, price } = property;
 
 export const metadata: Metadata = { title: hero.title, description: hero.lead };
-
-function Caption({ children }: { children: string | undefined }) {
-  return <figcaption className="mt-3 text-[13px] text-moss">{children}</figcaption>;
-}
 
 export default function Page() {
   const { budget } = example;
@@ -105,25 +100,9 @@ export default function Page() {
             ))}
           </ol>
 
-          {/* Визуализации */}
-          <h3 className="mt-16 font-serif text-2xl md:text-3xl">{example.visualsTitle}</h3>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {example.visualsWide.map((v) => (
-              <figure key={v.src}>
-                <ProjectPicture image={v} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-3/2 h-auto w-full object-cover" />
-                <Caption>{v.caption}</Caption>
-              </figure>
-            ))}
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {example.visualsTall.map((v) => (
-              <figure key={v.src}>
-                <ProjectPicture image={v} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-2/3 h-auto w-full object-cover" />
-                <Caption>{v.caption}</Caption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-4 max-w-2xl text-[13px] text-moss">{example.visualsNote}</p>
+          <p className="mt-12">
+            <TextLink href={example.visualsLink.href}>{example.visualsLink.label}</TextLink>
+          </p>
 
           {/* Бюджет */}
           <div className="mt-16 grid gap-8 bg-paper p-8 md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
