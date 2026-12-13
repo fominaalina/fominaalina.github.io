@@ -28,7 +28,8 @@ function Lightbox({
   onChange,
 }: {
   images: ProjectImage[];
-  drawingIndex: number;
+  /** Номер чертежа или "all", если все картинки — листы альбома. */
+  drawingIndex: number | "all";
   index: number | null;
   onChange: (index: number | null) => void;
 }) {
@@ -46,7 +47,7 @@ function Lightbox({
     if (index !== null) onChange((index + delta + images.length) % images.length);
   };
   const image = index === null ? null : images[index];
-  const isDrawing = index === drawingIndex;
+  const isDrawing = drawingIndex === "all" || index === drawingIndex;
 
   return (
     <dialog
@@ -258,5 +259,62 @@ export function InteriorGroup({ title, wide, tall }: { title: string; wide: Proj
       )}
       <Lightbox images={all} drawingIndex={-1} index={index} onChange={setIndex} />
     </div>
+  );
+}
+
+export type Album = {
+  num: string;
+  title: string;
+  question: string;
+  text: string;
+  pagesLabel: string;
+  cover: ProjectImage;
+  pages: ProjectImage[];
+};
+
+/** Три альбома: обложки как печатные издания, по клику — листание страниц на весь экран. */
+export function AlbumShelf({ albums, openLabel }: { albums: Album[]; openLabel: string }) {
+  const [open, setOpen] = useState<{ album: number; page: number | null }>({ album: 0, page: null });
+  return (
+    <>
+      <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+        {albums.map((a, i) => (
+          <li key={a.num} className="flex flex-col">
+            <button
+              type="button"
+              onClick={() => setOpen({ album: i, page: 0 })}
+              aria-label={`${openLabel}: ${a.title}`}
+              className="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+            >
+              <ProjectPicture
+                image={a.cover}
+                sizes="(min-width: 768px) 400px, 100vw"
+                className="h-auto w-full shadow-[0_18px_30px_-12px_rgba(40,35,25,0.45),0_2px_6px_rgba(40,35,25,0.18)] transition-transform duration-500 group-hover:-translate-y-1.5"
+              />
+            </button>
+            <p className="mt-8 border-b border-line pb-3 text-sm tracking-[0.15em] text-moss">{a.num}</p>
+            <h3 className="mt-4 font-serif text-2xl">{a.title}</h3>
+            <p className="mt-2 font-serif text-lg text-moss italic">{a.question}</p>
+            <p className="mt-3 text-moss">{a.text}</p>
+            <div className="mt-auto flex items-center justify-between gap-4 pt-6 text-[13px]">
+              <span className="text-moss">{a.pagesLabel}</span>
+              <button
+                type="button"
+                onClick={() => setOpen({ album: i, page: 0 })}
+                className="inline-flex items-center gap-2 border-b border-current pb-1 font-medium hover:opacity-60"
+              >
+                {openLabel} <span aria-hidden>↗</span>
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Lightbox
+        images={albums[open.album].pages}
+        drawingIndex="all"
+        index={open.page}
+        onChange={(page) => setOpen((o) => ({ ...o, page }))}
+      />
+    </>
   );
 }

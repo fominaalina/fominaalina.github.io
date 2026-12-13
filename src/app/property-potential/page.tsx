@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { InquiryCard } from "@/components/InquiryCard";
-import { BeforeAfterPair, ZoomableDrawing } from "@/components/ProjectGallery";
-import { Button, Eyebrow, Heading, TextLink } from "@/components/ui";
+import { AlbumShelf, BeforeAfterPair, ZoomableDrawing } from "@/components/ProjectGallery";
+import { Button, Eyebrow, Heading } from "@/components/ui";
 import { property } from "@/content/property.ru";
 
-const { hero, example, included, price } = property;
+const { hero, example, result, contact } = property;
 
 export const metadata: Metadata = { title: hero.title, description: hero.lead };
 
 export default function Page() {
-  const { budget } = example;
 
   return (
     <main>
@@ -48,133 +47,61 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Пример: Генуя */}
+      {/* 01 · С чего всё начинается: пример Генуи */}
       <section id="example" className="scroll-mt-8 bg-paper-deep">
         <div className="container-site py-16 lg:py-24">
           <Eyebrow>{example.eyebrow}</Eyebrow>
-          <Heading lines={example.title} className="mt-5 text-3xl md:text-5xl" />
-          <p className="mt-6 max-w-2xl text-moss md:text-lg">{example.lead}</p>
-
-          {/* Было / стало: один план → три альбома */}
-          <div className="mt-12 grid items-center gap-6 lg:grid-cols-[0.75fr_auto_3fr] lg:gap-8">
-            <div className="mx-auto w-full max-w-[220px] lg:max-w-none">
-              <ZoomableDrawing image={example.before} />
-            </div>
-            <svg
-              aria-hidden
-              viewBox="0 0 48 24"
-              className="mx-auto h-6 w-12 rotate-90 text-moss lg:rotate-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M2 12h42M36 5l8 7-8 7" />
-            </svg>
-            <ZoomableDrawing image={example.after} />
-          </div>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
-            {example.albums.map((a, i) => (
-              <li key={a.title} className="flex gap-4">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest text-sm text-paper">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-serif text-xl">{a.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-moss">{a.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          {/* Наблюдения */}
-          <h3 className="mt-16 font-serif text-2xl md:text-3xl">{example.notesTitle}</h3>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {example.notes.map((n, i) => (
-              <li key={n.title} className="border-t border-ink/20 pt-5">
-                <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-                <h4 className="mt-3 font-serif text-xl">{n.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-moss">{n.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <p className="mt-12">
-            <TextLink href={example.visualsLink.href}>{example.visualsLink.label}</TextLink>
-          </p>
-
-          {/* Бюджет */}
-          <div className="mt-16 grid gap-8 bg-paper p-8 md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="mt-5 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
-              <h3 className="font-serif text-2xl md:text-3xl">{budget.title}</h3>
-              <p className="mt-3 text-moss">{budget.subtitle}</p>
-              <p className="mt-8 font-serif text-4xl md:text-5xl">{budget.total[1]}</p>
+              <p className="text-[13px] tracking-[0.2em] text-moss uppercase italic">{example.place}</p>
+              <Heading lines={example.title} className="mt-4 text-3xl md:text-5xl" />
+              <p className="mt-6 max-w-2xl text-moss md:text-lg">{example.lead}</p>
             </div>
-            <div>
-              <table className="w-full text-[15px]">
-                <tbody>
-                  {budget.rows.map(([room, sum]) => (
-                    <tr key={room} className="border-b border-line">
-                      <th scope="row" className="py-3 text-left font-normal">
-                        {room}
-                      </th>
-                      <td className="py-3 text-right tabular-nums whitespace-nowrap">{sum}</td>
-                    </tr>
-                  ))}
-                  <tr>
-                    <th scope="row" className="pt-4 text-left font-medium">
-                      {budget.total[0]}
-                    </th>
-                    <td className="pt-4 text-right font-medium whitespace-nowrap">{budget.total[1]}</td>
+            <table className="w-full self-end text-[15px]">
+              <thead>
+                <tr className="border-b border-ink/20 text-left">
+                  <th className="pb-3 pr-6 font-medium">{example.exchange.send}</th>
+                  <th className="pb-3 font-medium">{example.exchange.get}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {example.exchange.rows.map(([send, get]) => (
+                  <tr key={send} className="border-b border-line align-top">
+                    <td className="py-4 pr-6 text-moss">{send}</td>
+                    <td className="py-4">{get}</td>
                   </tr>
-                </tbody>
-              </table>
-              <p className="mt-6 text-[13px] leading-relaxed text-moss">{budget.note}</p>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <div className="mt-12 lg:mt-16">
+            <ZoomableDrawing image={example.composition} />
+          </div>
+
+          <blockquote className="mt-12 max-w-3xl border-l-2 border-forest pl-6 font-serif text-2xl leading-snug md:text-3xl">
+            {example.phrase}
+          </blockquote>
         </div>
       </section>
 
-      {/* Что входит */}
-      <section className="container-site border-t border-line py-16 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Eyebrow>{included.eyebrow}</Eyebrow>
-            <Heading lines={included.title} className="mt-5 text-3xl md:text-4xl" />
-          </div>
-          <ol className="grid gap-8 sm:grid-cols-2">
-            {included.items.map((item, i) => (
-              <li key={item.title} className="border-t border-ink/20 pt-5">
-                <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 font-serif text-xl">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-moss">{item.text}</p>
-              </li>
-            ))}
-          </ol>
+      {/* 02 · Что вы получаете: три альбома */}
+      <section id="albums" className="container-site scroll-mt-8 py-16 lg:py-24">
+        <Eyebrow>{result.eyebrow}</Eyebrow>
+        <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:gap-16">
+          <Heading lines={result.title} className="text-3xl md:text-5xl" />
+          <p className="max-w-xl text-moss md:text-lg lg:self-end">{result.lead}</p>
         </div>
-        <h3 className="mt-16 font-serif text-2xl md:text-3xl">{included.albumsTitle}</h3>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {included.albums.map((a) => (
-            <ZoomableDrawing key={a.src} image={a} />
-          ))}
+        <div className="mt-12 bg-paper-deep/60 px-6 py-12 md:px-10 lg:mt-16 lg:px-14 lg:py-16">
+          <AlbumShelf albums={result.albums} openLabel={result.open} />
+          <p className="mt-12 text-center text-[13px] tracking-[0.28em] text-moss uppercase italic">{result.place}</p>
         </div>
+        <p className="mt-4 text-[13px] text-moss">{result.note}</p>
       </section>
 
-      {/* Стоимость и сроки */}
-      <section className="container-site border-t border-line py-16 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Eyebrow>{price.eyebrow}</Eyebrow>
-            <Heading lines={price.title} className="mt-5 text-3xl md:text-4xl" />
-          </div>
-          <p className="max-w-xl text-moss md:text-lg">{price.text}</p>
-        </div>
-      </section>
-
-      {/* Контакт */}
+      {/* 03 · Переход к своей недвижимости */}
       <div className="container-site pb-16 lg:pb-24">
-        <InquiryCard topic="property" />
+        <InquiryCard topic="property" copy={contact} />
       </div>
     </main>
   );

@@ -22,15 +22,29 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-/** Плашка обращения: WhatsApp и почта. `topic` выбирает заготовку первого сообщения. */
-export function InquiryCard({ topic = "project" }: { topic?: keyof typeof inquiry.links }) {
-  const { title, text, whatsappLabel, emailLabel } = inquiry;
+type Copy = {
+  eyebrow?: string;
+  title: string | string[];
+  text: string;
+  whatsappLabel: string;
+  emailLabel: string;
+  note?: string;
+};
+
+/**
+ * Плашка обращения: WhatsApp и почта. `topic` выбирает заготовку первого сообщения,
+ * `copy` — свои заголовок и подписи кнопок (по умолчанию «Каждый проект начинается с разговора»).
+ */
+export function InquiryCard({ topic = "project", copy }: { topic?: keyof typeof inquiry.links; copy?: Copy }) {
+  const c: Copy = copy ?? inquiry;
+  const { eyebrow, title, text, whatsappLabel, emailLabel, note } = c;
   const links = inquiry.links[topic];
 
   return (
     <section className="bg-paper-deep p-8 md:p-12 lg:p-16">
+      {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
       <Heading lines={title} className="text-4xl md:text-5xl xl:text-6xl" />
-      <p className="mt-6 text-moss md:text-lg">{text}</p>
+      <p className="mt-6 max-w-2xl text-moss md:text-lg">{text}</p>
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <a
           href={links.whatsapp}
@@ -51,6 +65,7 @@ export function InquiryCard({ topic = "project" }: { topic?: keyof typeof inquir
           {emailLabel}
         </a>
       </div>
+      {note && <p className="mt-6 text-sm text-moss italic">{note}</p>}
     </section>
   );
 }
