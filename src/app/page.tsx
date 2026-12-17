@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ProjectPicture } from "@/components/ProjectPicture";
 import { Button, Eyebrow, Heading, Placeholder, TextLink } from "@/components/ui";
+import { portrait } from "@/content/about.ru";
 import { home, showJournal } from "@/content/ru";
 
 export default function Home() {
@@ -61,7 +63,11 @@ export default function Home() {
 
       {/* Обо мне */}
       <section className="container-site grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr_0.7fr] lg:items-center">
-        <Placeholder tone="bloom" label="Портрет" className="aspect-4/5" />
+        <ProjectPicture
+          image={portrait}
+          sizes="(min-width: 1024px) 380px, 100vw"
+          className="aspect-4/5 h-auto w-full object-cover object-[50%_60%]"
+        />
         <div>
           <Eyebrow>{about.eyebrow}</Eyebrow>
           <Heading lines={about.title} className="mt-5 text-4xl md:text-5xl" />

@@ -66,7 +66,7 @@ export const portfolio = {
   /** Визуализации интерьеров из разных проектов (решение Алины, 2026-12-13). */
   interiors: {
     eyebrow: "Интерьеры",
-    title: "Квартиры и дома изнутри",
+    title: "Квартиры изнутри",
     text: "Визуализации интерьеров из моих проектов: как будут выглядеть комнаты, свет и мебель ещё до начала ремонта.",
     groups: [
       {
@@ -82,17 +82,6 @@ export const portfolio = {
           interior("genoa-shower", 1024, 1536, "Санузел с душем в оливковой плитке", "Квартира в Генуе · санузел с душем"),
           interior("galley-kitchen", 901, 1600, "Узкая кухня: шкафы вдоль стены, барная стойка с табуретами и полки", "Узкая кухня с барной стойкой"),
         ],
-      },
-      {
-        title: "Частные дома",
-        wide: [
-          { src: "/projects/white-house/interior-1", ...size.standard, alt: "Гостиная со вторым светом, камином и балконом второго этажа", caption: "Белый дом с протяжённой террасой · гостиная" },
-          { src: "/projects/white-house/interior-2", ...size.standard, alt: "Столовая и кухня с высокими окнами", caption: "Белый дом с протяжённой террасой · столовая и кухня" },
-          { src: "/projects/sip-house/interior-1", ...size.standard, alt: "Гостиная с камином и окнами до конька крыши", caption: "Дом из СИП-панелей · гостиная" },
-          { src: "/projects/sip-house/interior-2", ...size.standard, alt: "Кухня с островом и обеденной зоной", caption: "Дом из СИП-панелей · кухня" },
-          { src: "/projects/modern-house/interior", ...size.wide, alt: "Гостиная со вторым светом и галереей второго этажа", caption: "Современный дом · гостиная со вторым светом" },
-        ],
-        tall: [],
       },
     ],
   },
@@ -187,8 +176,6 @@ export const projects: Project[] = [
     images: [
       { src: "/projects/white-house/1", ...size.wide, alt: "Белый дом с протяжённой крытой террасой" },
       { src: "/projects/white-house/2", wide: true, ...size.wide, alt: "Белый дом, вид на торец с высокими окнами" },
-      { src: "/projects/white-house/interior-1", ...size.standard, alt: "Гостиная со вторым светом, камином и балконом второго этажа" },
-      { src: "/projects/white-house/interior-2", ...size.standard, alt: "Столовая и кухня с высокими окнами" },
     ],
     drawing: {
       title: "Планировки",
@@ -217,8 +204,6 @@ export const projects: Project[] = [
     images: [
       { src: "/projects/sip-house/1", ...size.wide, alt: "Дом из СИП-панелей, вид со стороны входа" },
       { src: "/projects/sip-house/2", wide: true, ...size.standard, alt: "Дом из СИП-панелей, высокие окна гостиной и крытая терраса" },
-      { src: "/projects/sip-house/interior-1", ...size.standard, alt: "Гостиная с камином и окнами до конька крыши" },
-      { src: "/projects/sip-house/interior-2", ...size.standard, alt: "Кухня с островом и обеденной зоной" },
     ],
     drawing: {
       title: "Конструктивный разрез",
@@ -288,7 +273,6 @@ export const projects: Project[] = [
     images: [
       { src: "/projects/modern-house/1", ...size.wide, alt: "Современный двухэтажный дом, вид со стороны входа" },
       { src: "/projects/modern-house/2", width: 1448, height: 1086, alt: "Современный дом вечером, деревянные ламели на фасаде" },
-      { src: "/projects/modern-house/interior", ...size.wide, alt: "Гостиная со вторым светом и галереей второго этажа" },
     ],
   },
 ];
