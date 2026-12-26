@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { InquiryCard } from "@/components/InquiryCard";
 import { ProjectPicture } from "@/components/ProjectPicture";
-import { Eyebrow, Heading, TextLink } from "@/components/ui";
+import { Button, Eyebrow, Heading, TextLink } from "@/components/ui";
 import { about, portrait } from "@/content/about.ru";
+import { property } from "@/content/property.ru";
 
 export const metadata: Metadata = { title: about.metaTitle, description: about.metaDescription };
 
@@ -15,6 +16,13 @@ export default function AboutPage() {
           <Heading as="h1" lines={about.title} className="mt-6 text-5xl md:text-6xl xl:text-7xl" />
           <p className="mt-5 font-serif text-xl text-moss italic md:text-2xl">{about.role}</p>
           <p className="mt-8 max-w-xl text-lg leading-relaxed md:text-xl">{about.lead}</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            {about.ctas.map((c, i) => (
+              <Button key={c.href} href={c.href} variant={i === 0 ? "solid" : "outline"}>
+                {c.label}
+              </Button>
+            ))}
+          </div>
           <p className="mt-8 text-sm text-moss">{about.place}</p>
         </div>
         <ProjectPicture
@@ -37,7 +45,11 @@ export default function AboutPage() {
                 {chapter.text.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
-                {chapter.note && <p className="text-sm text-moss">{chapter.note}</p>}
+                {chapter.cta && (
+                  <div className="pt-3">
+                    <Button href={chapter.cta.href}>{chapter.cta.label}</Button>
+                  </div>
+                )}
               </div>
             </div>
             {/* Ширина колонок по пропорциям фото: в ряду все одной высоты. */}
@@ -46,7 +58,11 @@ export default function AboutPage() {
                 <figure key={image.src} style={{ flexGrow: image.width / image.height }} className="sm:basis-0">
                   <ProjectPicture
                     image={image}
-                    sizes="(min-width: 1280px) 720px, (min-width: 640px) 60vw, 100vw"
+                    sizes={
+                      chapter.photos.length === 1
+                        ? "(min-width: 1280px) 1200px, 100vw"
+                        : "(min-width: 1280px) 780px, (min-width: 640px) 65vw, 100vw"
+                    }
                     className="h-auto w-full"
                   />
                   <figcaption className="mt-3 text-[13px] text-moss">{image.caption}</figcaption>
@@ -96,8 +112,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="container-site pb-16 lg:pb-24">
-        <InquiryCard topic="general" />
+      <div id="contact" className="container-site scroll-mt-8 pb-16 lg:pb-24">
+        <InquiryCard topic="property" copy={{ ...property.contact, eyebrow: undefined }} />
       </div>
     </main>
   );
