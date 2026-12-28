@@ -9,7 +9,7 @@ import { pages } from "@/content/ru";
 
 const page = pages["architecture"];
 
-export const metadata: Metadata = { title: page.title, description: page.lead };
+export const metadata: Metadata = { title: page.eyebrow, description: page.lead };
 
 export default function Page() {
   const { jump, publicWorks, privateWorks, interiors, labels } = portfolio;
@@ -18,8 +18,7 @@ export default function Page() {
     <main>
       <section className="container-site py-16 lg:py-24">
         <Eyebrow>{page.eyebrow}</Eyebrow>
-        <Heading as="h1" lines={page.title} className="mt-6 max-w-3xl text-4xl md:text-5xl xl:text-6xl" />
-        <p className="mt-8 max-w-xl text-moss">{page.lead}</p>
+        <Heading as="h1" lines={page.title} className="mt-6 max-w-4xl text-4xl md:text-5xl xl:text-6xl" />
         <nav aria-label={portfolio.eyebrow} className="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-[13px] font-medium">
           {jump.map((item) => (
             <a key={item.href} href={item.href} className="border-b border-current pb-1 hover:opacity-60">
